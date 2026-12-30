@@ -3,20 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ranty Dar Coaching | Maths Coaching in Kasba, Kolkata (Class 6–12)</title>
-<meta name="description" content="Concept-first mathematics coaching in Kasba, Kolkata near Ballygunge for Class 6 to 12. Small batches, structured practice, doubt-clearing and exam-focused preparation. Call or WhatsApp +91 89183 72612.">
-<meta name="keywords" content="math coaching Kasba Kolkata, best math tutor Ballygunge, mathematics tuition Kasba, class 6 to 12 math coaching Kolkata, maths coaching near Ballygunge, Ranty Dar Coaching">
+<title>Ranty Dar Coaching | Maths Coaching in Kasba, Kolkata (Class 6–10)</title>
+<meta name="description" content="Concept-first mathematics coaching in Kasba, Kolkata near Ballygunge for Class 6 to 10. Foundation years, board preparation, small batches, structured practice and doubt-clearing. Call or WhatsApp +91 89183 72612.">
+<meta name="keywords" content="math coaching Kasba Kolkata, best math tutor Ballygunge, mathematics tuition Kasba, class 6 to 10 math coaching Kolkata, class 9 10 board maths coaching, maths coaching near Ballygunge, Ranty Dar Coaching">
 <meta name="theme-color" content="#0b2c25">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ranty Dar Coaching">
 <meta property="og:title" content="Ranty Dar Coaching | Maths that finally makes sense">
-<meta property="og:description" content="Concept-first mathematics coaching in Kasba, Kolkata for Class 6–12. Small batches, clear explanations and exam-ready practice.">
+<meta property="og:description" content="Concept-first mathematics coaching in Kasba, Kolkata for Class 6–10. Foundation years, board preparation, small batches and exam-ready practice.">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Ranty Dar Coaching | Maths Coaching in Kasba, Kolkata">
-<meta name="twitter:description" content="Concept-first mathematics coaching for Class 6–12 near Ballygunge, Kolkata.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23123f35'/%3E%3Ccircle cx='51' cy='51' r='8' fill='%23f2b544'/%3E%3Ctext x='31' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23fbf7ef'%3ERD%3C/text%3E%3C/svg%3E">
+<meta name="twitter:description" content="Concept-first mathematics coaching for Class 6–10 near Ballygunge, Kolkata. Foundation years and board preparation.">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="shortcut icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -42,7 +43,9 @@ button,input,select,textarea{font:inherit}
 :focus-visible{outline:3px solid var(--marigold);outline-offset:3px;border-radius:8px}
 .skip-link{position:fixed;left:16px;top:-80px;z-index:200;background:var(--forest-deep);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none;transition:top .2s}
 .skip-link:focus{top:12px}
-.wrap{width:min(1160px,92%);margin-inline:auto}
+.wrap{position:relative;z-index:2;width:min(1160px,92%);margin-inline:auto}
+.math-field{position:fixed;inset:0;display:block;width:100%;height:100%;z-index:1;pointer-events:none}
+.scroll-progress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:150;background:linear-gradient(90deg,var(--marigold),#ffe1a1);transform:scaleX(0);transform-origin:0 50%;opacity:0;transition:opacity .25s;pointer-events:none;will-change:transform}
 .icon{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .icon--fill{fill:currentColor;stroke:none}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -100,7 +103,7 @@ section[id]{scroll-margin-top:var(--header-h)}
 .hero{position:relative;overflow:hidden;padding:clamp(48px,6.5vw,86px) 0 clamp(60px,7vw,96px)}
 .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(18,63,53,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(18,63,53,.055) 1px,transparent 1px);background-size:54px 54px;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 84%);mask-image:linear-gradient(to bottom,#000,transparent 84%);pointer-events:none}
 .hero::after{content:"";position:absolute;top:-240px;right:-190px;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(242,181,68,.36),rgba(242,181,68,0) 66%);pointer-events:none}
-.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:clamp(36px,5vw,70px)}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:clamp(36px,5vw,70px)}
 .hero h1{font-family:var(--serif);font-size:clamp(44px,5.7vw,76px);font-weight:600;line-height:1.02;letter-spacing:-.035em;margin:0 0 22px;color:var(--forest-deep);text-wrap:balance}
 .hero h1 em{font-style:italic;color:var(--forest);padding:0 .06em;margin:0 -.06em;background:linear-gradient(to top,rgba(242,181,68,.8) 0,rgba(242,181,68,.8) 24%,transparent 24%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .hero .lead{max-width:560px;margin:0 0 30px;color:var(--ink-soft);font-size:clamp(16px,1.55vw,18.5px);line-height:1.72}
@@ -131,7 +134,7 @@ section[id]{scroll-margin-top:var(--header-h)}
 .float-b .float-icon{background:var(--marigold-soft);color:#7b4d06}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 /* ============ TICKER ============ */
-.ticker{overflow:hidden;padding:15px 0;background:var(--forest-deep);color:var(--cream)}
+.ticker{position:relative;z-index:2;overflow:hidden;padding:15px 0;background:var(--forest-deep);color:var(--cream)}
 .ticker-track{display:flex;width:max-content;animation:marquee 34s linear infinite}
 .ticker:hover .ticker-track{animation-play-state:paused}
 .ticker-group{display:flex;align-items:center;gap:28px;padding-right:28px}
@@ -162,13 +165,24 @@ section[id]{scroll-margin-top:var(--header-h)}
 
 /* ============ PROGRAMS ============ */
 .programs{background:#f4eddf;border-top:1px solid rgba(19,34,30,.05);border-bottom:1px solid rgba(19,34,30,.05)}
+.program-group + .program-group{margin-top:clamp(38px,5vw,58px)}
+.program-group-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px 34px;margin-bottom:20px;padding:0 4px}
+.program-group-title{display:flex;align-items:center;gap:13px}
+.program-group-index{display:inline-grid;place-items:center;min-width:40px;height:40px;padding:0 10px;border-radius:13px;background:var(--forest);color:var(--marigold);font-family:var(--serif);font-size:16px;font-style:italic;font-weight:600;line-height:1}
+.program-group--boards .program-group-index{background:var(--marigold);color:var(--forest-deep)}
+.program-group-title h3{margin:0;font-family:var(--serif);font-size:clamp(27px,3vw,36px);font-weight:600;line-height:1.08;letter-spacing:-.025em;color:var(--forest-deep)}
+.program-group-head > p{flex:1 1 360px;min-width:0;max-width:560px;margin:0;color:var(--ink-soft);font-size:14px;line-height:1.68}
 .program-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.program-grid--boards{grid-template-columns:repeat(2,1fr)}
 .program{position:relative;display:flex;flex-direction:column;overflow:hidden;padding:28px 25px 24px;border:1px solid rgba(19,34,30,.1);border-radius:26px;background:var(--paper);box-shadow:0 18px 40px -34px rgba(11,44,37,.35);transition:transform .25s,box-shadow .25s}
 .program::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--accent,var(--marigold))}
+.program::after{content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,35%),rgba(242,181,68,.18),transparent 62%);opacity:0;transition:opacity .3s;pointer-events:none}
+.program:hover::after{opacity:1}
+.program>*{position:relative;z-index:1}
 .program:hover{transform:translateY(-6px);box-shadow:0 30px 48px -32px rgba(11,44,37,.45)}
+.program.is-tilting{transition:transform .14s ease-out,box-shadow .25s}
 .program--foundation{--accent:#6fb598}
 .program--board{--accent:var(--marigold);background:var(--forest);border-color:transparent;color:var(--cream);box-shadow:0 30px 50px -28px rgba(11,44,37,.6)}
-.program--senior{--accent:#e8916d}
 .program-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px}
 .range{display:inline-flex;padding:6px 11px;border-radius:999px;background:var(--mint-2);color:var(--forest);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .program--board .range{background:rgba(255,253,248,.11);color:var(--marigold)}
@@ -177,6 +191,8 @@ section[id]{scroll-margin-top:var(--header-h)}
 .program h3{margin:0 0 10px;font-family:var(--serif);font-size:29px;font-weight:600;line-height:1.12;letter-spacing:-.022em;color:var(--forest-deep)}
 .program--board h3{color:var(--cream)}
 .program-desc{margin:0 0 18px;color:var(--ink-soft);font-size:14.3px;line-height:1.7}
+.program-grid--foundation .program h3{font-size:27px}
+.program-grid--boards .program{padding:30px 30px 26px}
 .program--board .program-desc{color:rgba(255,253,248,.78)}
 .tags{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0 0 22px;padding:0}
 .tags li{padding:6px 10px;border-radius:8px;background:rgba(18,63,53,.065);color:var(--forest);font-size:12px;font-weight:700;line-height:1.35}
@@ -202,7 +218,7 @@ section[id]{scroll-margin-top:var(--header-h)}
 .method{overflow:hidden;background:var(--forest-deep);color:var(--cream);padding:clamp(70px,9vw,112px) 0}
 .method::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,253,248,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,253,248,.04) 1px,transparent 1px);background-size:54px 54px;-webkit-mask-image:radial-gradient(ellipse at 20% 20%,#000,transparent 72%);mask-image:radial-gradient(ellipse at 20% 20%,#000,transparent 72%);pointer-events:none}
 .method::after{content:"";position:absolute;right:-160px;bottom:-220px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(242,181,68,.2),rgba(242,181,68,0) 68%);pointer-events:none}
-.method .wrap{position:relative;z-index:1}
+.method .wrap{position:relative;z-index:2}
 .method .section-head h2{color:var(--cream)}
 .method .section-head p:not(.eyebrow){color:rgba(255,253,248,.7)}
 .method-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -267,7 +283,7 @@ a.contact-card:hover{transform:translateX(4px);background:#fff;box-shadow:0 18px
 /* ============ FOOTER ============ */
 .site-footer{position:relative;overflow:hidden;padding:64px 0 26px;background:var(--forest-deep);color:rgba(255,253,248,.68)}
 .site-footer::after{content:"∑";position:absolute;right:3%;bottom:-56px;color:rgba(255,253,248,.04);font-family:var(--serif);font-size:300px;font-weight:700;line-height:1;pointer-events:none}
-.site-footer .wrap{position:relative;z-index:1}
+.site-footer .wrap{position:relative;z-index:2}
 .footer-grid{display:grid;grid-template-columns:1.55fr .8fr .85fr 1.15fr;gap:34px;padding-bottom:38px;border-bottom:1px solid rgba(255,253,248,.12)}
 .footer-brand .brand-mark{background:var(--marigold);color:var(--forest-deep)}
 .footer-brand .brand-mark::after{background:var(--cream);border-color:var(--forest-deep)}
@@ -295,6 +311,7 @@ a.contact-card:hover{transform:translateX(4px);background:#fff;box-shadow:0 18px
 /* ============ RESPONSIVE ============ */
 @media (max-width:1020px){
   .program-grid{grid-template-columns:1fr;max-width:680px;margin-inline:auto}
+  .program-group-head{max-width:680px;margin-inline:auto}
   .method-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:980px){
@@ -331,6 +348,7 @@ a.contact-card:hover{transform:translateX(4px);background:#fff;box-shadow:0 18px
   .pillar:nth-child(even){margin-top:0}
   .pillar:nth-child(even):hover{transform:translateY(-5px)}
   .program-grid{max-width:560px}
+  .program-group-head{max-width:560px}
   .method-grid{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
   .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
   .footer-brand{grid-column:1/-1}
@@ -358,6 +376,7 @@ a.contact-card:hover{transform:translateX(4px);background:#fff;box-shadow:0 18px
   .form-row{grid-template-columns:1fr;gap:0}
   .faq-q{gap:12px;padding:17px 18px;font-size:15px}
   .faq-a p{margin:0 18px 18px;font-size:14px}
+  .program-grid--boards .program{padding:26px 22px 24px}
   .syllabus summary{padding:16px 18px;font-size:14px}
   .syllabus-body{padding:16px 18px 18px}
   .contact-card{gap:12px;padding:13px 14px}
@@ -390,26 +409,28 @@ a.contact-card:hover{transform:translateX(4px);background:#fff;box-shadow:0 18px
     {
       "@type": "EducationalOrganization",
       "name": "Ranty Dar Coaching",
-      "description": "Concept-first mathematics coaching in Kasba, Kolkata near Ballygunge for students from Class 6 to Class 12.",
+      "description": "Concept-first mathematics coaching in Kasba, Kolkata near Ballygunge for students from Class 6 to Class 10, with foundation years and board preparation.",
       "telephone": "+91-89183-72612",
       "email": "rantydarcoaching@gmail.com",
       "address": {"@type": "PostalAddress", "addressLocality": "Kasba, Kolkata", "addressRegion": "West Bengal", "addressCountry": "IN"},
       "areaServed": [{"@type": "Place", "name": "Kasba"}, {"@type": "Place", "name": "Ballygunge"}, {"@type": "Place", "name": "Gariahat"}, {"@type": "Place", "name": "Rashbehari"}, {"@type": "Place", "name": "South Kolkata"}],
-      "knowsAbout": ["Mathematics", "Algebra", "Geometry", "Trigonometry", "Coordinate Geometry", "Calculus", "Statistics", "Probability"],
+      "knowsAbout": ["Mathematics", "Algebra", "Geometry", "Trigonometry", "Coordinate Geometry", "Mensuration", "Statistics", "Probability"],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Mathematics Coaching",
         "itemListElement": [
-          {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Mathematics Coaching for Class 6–8", "description": "Foundation mathematics coaching for Classes 6 to 8, covering numbers, algebra, ratio, geometry and data handling."}},
-          {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Mathematics Coaching for Class 9–10", "description": "Board-focused mathematics coaching for Classes 9 and 10, covering polynomials, coordinate geometry, trigonometry, quadratic equations and exam practice."}},
-          {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Mathematics Coaching for Class 11–12", "description": "Senior secondary mathematics coaching for Classes 11 and 12, covering functions, trigonometry, calculus, matrices, vectors and probability."}}
+          {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Mathematics Coaching for Class 6", "description": "Foundation mathematics for Class 6, covering numbers, fractions, decimals, integers, basic algebra, ratio and proportion, elementary geometry and data handling."}},
+          {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Mathematics Coaching for Class 7", "description": "Foundation mathematics for Class 7, covering integers, fractions and decimals, simple equations, ratio and percentage, lines and angles, and mensuration."}},
+          {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Mathematics Coaching for Class 8", "description": "Foundation mathematics for Class 8, covering linear equations, squares and square roots, cubes and cube roots, quadrilaterals, mensuration and data handling."}},
+          {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Mathematics Coaching for Class 9", "description": "Board-track mathematics for Class 9, covering polynomials, linear equations, coordinate geometry, triangles, circles, surface area and volume, and statistics."}},
+          {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Mathematics Coaching for Class 10", "description": "Board-focused mathematics for Class 10, covering quadratic equations, arithmetic progressions, trigonometry, circles, coordinate geometry, statistics and probability, with exam practice."}}
         ]
       }
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "Which classes do you teach?", "acceptedAnswer": {"@type": "Answer", "text": "We teach mathematics for students from Class 6 to Class 12 — from building strong basics in middle school to focused board exam preparation in Classes 10 and 12."}},
+        {"@type": "Question", "name": "Which classes do you teach?", "acceptedAnswer": {"@type": "Answer", "text": "We teach mathematics for students from Class 6 to Class 10 — building strong basics through the foundation years in Classes 6 to 8, then focused board preparation in Classes 9 and 10."}},
         {"@type": "Question", "name": "Where is the coaching centre located?", "acceptedAnswer": {"@type": "Answer", "text": "Ranty Dar Coaching is in Kasba, Kolkata, close to Ballygunge. Call or WhatsApp us for the exact location and directions."}},
         {"@type": "Question", "name": "How big are the batches?", "acceptedAnswer": {"@type": "Answer", "text": "Batches are kept small so every student gets attention, feels comfortable asking questions and can learn at a steady pace."}},
         {"@type": "Question", "name": "Are demo classes available?", "acceptedAnswer": {"@type": "Answer", "text": "Message us on WhatsApp or call to ask about current batch timings and demo class availability."}},
@@ -435,6 +456,8 @@ a.contact-card:hover{transform:translateX(4px);background:#fff;box-shadow:0 18px
   <symbol id="ico-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
 </svg>
 <a class="skip-link" href="#main">Skip to main content</a>
+<canvas class="math-field" id="math-field" aria-hidden="true"></canvas>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
 <header class="site-header" id="site-header">
   <div class="wrap header-inner">
@@ -467,7 +490,7 @@ a.contact-card:hover{transform:translateX(4px);background:#fff;box-shadow:0 18px
     <div class="hero-copy">
       <p class="eyebrow">Mathematics coaching · Kasba, Kolkata</p>
       <h1 id="hero-title">Maths that finally <em>makes sense.</em></h1>
-      <p class="lead">Concept-first coaching for Class 6–12 near Ballygunge. We turn tricky chapters into simple, step-by-step ideas your child can actually use in the exam.</p>
+      <p class="lead">Concept-first coaching for Class 6–10 near Ballygunge. From strong foundation years to confident board preparation, we turn tricky chapters into simple, step-by-step ideas your child can actually use in the exam.</p>
       <div class="hero-actions">
         <a class="btn btn--primary" href="https://wa.me/918918372612?text=Hi%20Ranty%20Dar%20Coaching%2C%20I%27d%20like%20to%20know%20more%20about%20maths%20classes." target="_blank" rel="noopener noreferrer"><svg class="icon icon--fill" aria-hidden="true"><use href="#ico-wa"/></svg> Ask on WhatsApp</a>
         <a class="btn btn--outline" href="tel:+918918372612"><svg class="icon" aria-hidden="true"><use href="#ico-phone"/></svg> Call +91 89183 72612</a>
@@ -505,8 +528,8 @@ a.contact-card:hover{transform:translateX(4px);background:#fff;box-shadow:0 18px
 <!-- TOPIC TICKER -->
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <div class="ticker-group"><span>Algebra</span><i></i><span>Geometry</span><i></i><span>Trigonometry</span><i></i><span>Coordinate Geometry</span><i></i><span>Mensuration</span><i></i><span>Statistics &amp; Probability</span><i></i><span>Calculus</span><i></i><span>Problem Solving</span><i></i></div>
-    <div class="ticker-group"><span>Algebra</span><i></i><span>Geometry</span><i></i><span>Trigonometry</span><i></i><span>Coordinate Geometry</span><i></i><span>Mensuration</span><i></i><span>Statistics &amp; Probability</span><i></i><span>Calculus</span><i></i><span>Problem Solving</span><i></i></div>
+    <div class="ticker-group"><span>Algebra</span><i></i><span>Geometry</span><i></i><span>Trigonometry</span><i></i><span>Coordinate Geometry</span><i></i><span>Mensuration</span><i></i><span>Statistics &amp; Probability</span><i></i><span>Quadratic Equations</span><i></i><span>Problem Solving</span><i></i></div>
+    <div class="ticker-group"><span>Algebra</span><i></i><span>Geometry</span><i></i><span>Trigonometry</span><i></i><span>Coordinate Geometry</span><i></i><span>Mensuration</span><i></i><span>Statistics &amp; Probability</span><i></i><span>Quadratic Equations</span><i></i><span>Problem Solving</span><i></i></div>
   </div>
 </div>
 
@@ -519,7 +542,7 @@ a.contact-card:hover{transform:translateX(4px);background:#fff;box-shadow:0 18px
         <h2 id="about-title">A calmer, clearer way to learn mathematics.</h2>
       </div>
       <div class="about-copy">
-        <p><strong>Ranty Dar Coaching</strong> is a mathematics coaching centre in Kasba, Kolkata, close to Ballygunge. For students from Class 6 to Class 12, we focus on one simple idea: understand the reason behind the formula before you memorise the formula.</p>
+        <p><strong>Ranty Dar Coaching</strong> is a mathematics coaching centre in Kasba, Kolkata, close to Ballygunge. For students from Class 6 to Class 10, we focus on one simple idea: understand the reason behind the formula before you memorise the formula.</p>
         <p>Lessons move at a sensible pace, questions are always welcome, and every concept is followed by guided practice. The aim is not just a better mark on the next test — it is a student who can sit down at a problem and know where to begin.</p>
         <div class="about-note">
           <span class="about-note-mark" aria-hidden="true">“</span>
@@ -556,50 +579,82 @@ a.contact-card:hover{transform:translateX(4px);background:#fff;box-shadow:0 18px
 <section class="section programs" id="programs" aria-labelledby="programs-title">
   <div class="wrap">
     <div class="section-head section-head--center reveal">
-      <p class="eyebrow">Programs · Class 6 to 12</p>
+      <p class="eyebrow">Programs · Class 6 to 10</p>
       <h2 id="programs-title">The right support for every class.</h2>
-      <p>Three focused pathways, one goal: helping students understand maths at their level and feel ready for what comes next.</p>
+      <p>Foundation years built one class at a time, followed by focused board preparation for Classes 9 and 10 — so every student learns at the right pace.</p>
     </div>
-    <div class="program-grid reveal">
-      <article class="program program--foundation">
-        <div class="program-top"><span class="range">Classes 6–8</span><span class="program-level">Build the base</span></div>
-        <h3>Foundation Years</h3>
-        <p class="program-desc">Number confidence, algebraic thinking and a comfortable start with shapes — before board pressure begins.</p>
-        <ul class="tags" aria-label="Foundation topics">
-          <li>Numbers &amp; fractions</li><li>Integers &amp; algebra</li><li>Ratio &amp; percentage</li><li>Basic geometry</li><li>Linear equations</li><li>Data handling</li>
-        </ul>
-        <p class="program-foot"><strong>Focus:</strong> strong basics, neat working and zero fear of maths.</p>
-      </article>
-      <article class="program program--board">
-        <div class="program-top"><span class="range">Classes 9–10</span><span class="program-level">Board exam focus</span></div>
-        <h3>Board Years</h3>
-        <p class="program-desc">Syllabus topics turned into exam-ready skills, with chapter tests and plenty of structured problem solving.</p>
-        <ul class="tags" aria-label="Board years topics">
-          <li>Polynomials</li><li>Coordinate geometry</li><li>Trigonometry</li><li>Quadratic equations</li><li>Circles</li><li>Surface area &amp; volume</li><li>Statistics &amp; probability</li>
-        </ul>
-        <p class="program-foot"><strong>Focus:</strong> board preparation, accuracy and smart time management.</p>
-      </article>
-      <article class="program program--senior">
-        <div class="program-top"><span class="range">Classes 11–12</span><span class="program-level">Go deeper</span></div>
-        <h3>Senior Secondary</h3>
-        <p class="program-desc">Concept-heavy higher mathematics made approachable, with step-by-step derivations and regular problem practice.</p>
-        <ul class="tags" aria-label="Senior secondary topics">
-          <li>Sets, relations &amp; functions</li><li>Trigonometry</li><li>Complex numbers</li><li>Sequences &amp; series</li><li>Limits &amp; derivatives</li><li>Calculus</li><li>Matrices &amp; determinants</li><li>Vectors &amp; 3D geometry</li><li>Probability</li>
-        </ul>
-        <p class="program-foot"><strong>Focus:</strong> deep understanding and confident board-level problem solving.</p>
-      </article>
+
+    <div class="program-group reveal">
+      <div class="program-group-head">
+        <div class="program-group-title"><span class="program-group-index" aria-hidden="true">01</span><h3>Foundation Years</h3></div>
+        <p>Classes 6, 7 and 8 — building number confidence, algebraic thinking and problem-solving habits before board pressure begins.</p>
+      </div>
+      <div class="program-grid program-grid--foundation">
+        <article class="program program--foundation">
+          <div class="program-top"><span class="range">Class 6</span><span class="program-level">Foundation</span></div>
+          <h3>Numbers &amp; first steps</h3>
+          <p class="program-desc">A confident start to middle school maths — building number sense, reading problems carefully and learning to show every step.</p>
+          <ul class="tags" aria-label="Class 6 topics">
+            <li>Fractions &amp; decimals</li><li>Integers</li><li>Basic algebra</li><li>Ratio &amp; proportion</li><li>Elementary geometry</li><li>Data handling</li>
+          </ul>
+          <p class="program-foot"><strong>Focus:</strong> strong basics, neat working and zero fear of maths.</p>
+        </article>
+        <article class="program program--foundation">
+          <div class="program-top"><span class="range">Class 7</span><span class="program-level">Foundation</span></div>
+          <h3>Algebra takes root</h3>
+          <p class="program-desc">Arithmetic grows into algebra, with steady practice in equations, percentage and shapes so each idea is secure before Class 8.</p>
+          <ul class="tags" aria-label="Class 7 topics">
+            <li>Integers</li><li>Fractions &amp; decimals</li><li>Simple equations</li><li>Ratio &amp; percentage</li><li>Lines &amp; angles</li><li>Mensuration</li>
+          </ul>
+          <p class="program-foot"><strong>Focus:</strong> algebraic thinking, accuracy and clear steps.</p>
+        </article>
+        <article class="program program--foundation">
+          <div class="program-top"><span class="range">Class 8</span><span class="program-level">Foundation</span></div>
+          <h3>The bridge year</h3>
+          <p class="program-desc">The bridge to board years — strengthening algebra, geometry and data skills while closing any gaps from earlier classes.</p>
+          <ul class="tags" aria-label="Class 8 topics">
+            <li>Linear equations</li><li>Squares &amp; square roots</li><li>Cubes &amp; cube roots</li><li>Quadrilaterals</li><li>Mensuration</li><li>Data handling</li>
+          </ul>
+          <p class="program-foot"><strong>Focus:</strong> bridging to board years, reasoning and confidence.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="program-group program-group--boards reveal">
+      <div class="program-group-head">
+        <div class="program-group-title"><span class="program-group-index" aria-hidden="true">02</span><h3>Board Years</h3></div>
+        <p>Classes 9 and 10 — turning syllabus topics into exam-ready skills with structured answers, chapter tests and plenty of problem solving.</p>
+      </div>
+      <div class="program-grid program-grid--boards">
+        <article class="program program--board">
+          <div class="program-top"><span class="range">Class 9</span><span class="program-level">Board track</span></div>
+          <h3>The board track begins</h3>
+          <p class="program-desc">The first board-track year: concepts are built deeply, answers are structured clearly and regular practice removes exam hesitation.</p>
+          <ul class="tags" aria-label="Class 9 topics">
+            <li>Polynomials</li><li>Linear equations</li><li>Coordinate geometry</li><li>Triangles &amp; circles</li><li>Surface area &amp; volume</li><li>Statistics</li>
+          </ul>
+          <p class="program-foot"><strong>Focus:</strong> strong concepts, structured answers and regular practice.</p>
+        </article>
+        <article class="program program--board">
+          <div class="program-top"><span class="range">Class 10</span><span class="program-level">Board exam</span></div>
+          <h3>The board exam year</h3>
+          <p class="program-desc">Focused board preparation with chapter-wise revision, exam-style questions, tests and smart time management.</p>
+          <ul class="tags" aria-label="Class 10 topics">
+            <li>Quadratic equations</li><li>Arithmetic progressions</li><li>Trigonometry</li><li>Circles</li><li>Coordinate geometry</li><li>Statistics &amp; probability</li>
+          </ul>
+          <p class="program-foot"><strong>Focus:</strong> board preparation, accuracy and smart time management.</p>
+        </article>
+      </div>
     </div>
 
     <details class="syllabus reveal">
       <summary><span>View class-wise topics at a glance</span><span class="plus" aria-hidden="true"><svg class="icon"><use href="#ico-plus"/></svg></span></summary>
       <div class="syllabus-body">
-        <p class="syl-row"><strong>Class 6</strong><span>Numbers, fractions, decimals, integers, basic algebra, ratio &amp; proportion, elementary geometry.</span></p>
+        <p class="syl-row"><strong>Class 6</strong><span>Numbers, fractions, decimals, integers, basic algebra, ratio &amp; proportion, elementary geometry, data handling.</span></p>
         <p class="syl-row"><strong>Class 7</strong><span>Integers, fractions &amp; decimals, simple equations, ratio &amp; percentage, lines &amp; angles, mensuration.</span></p>
-        <p class="syl-row"><strong>Class 8</strong><span>Linear equations, squares &amp; square roots, cubes, quadrilaterals, mensuration, data handling.</span></p>
+        <p class="syl-row"><strong>Class 8</strong><span>Linear equations, squares &amp; square roots, cubes &amp; cube roots, quadrilaterals, mensuration, data handling.</span></p>
         <p class="syl-row"><strong>Class 9</strong><span>Polynomials, coordinate geometry, linear equations, triangles, circles, surface area &amp; volume, statistics.</span></p>
         <p class="syl-row"><strong>Class 10</strong><span>Quadratic equations, arithmetic progressions, trigonometry, circles, coordinate geometry, statistics &amp; probability.</span></p>
-        <p class="syl-row"><strong>Class 11</strong><span>Sets, relations &amp; functions, trigonometry, complex numbers, sequences &amp; series, straight lines, limits &amp; derivatives, probability.</span></p>
-        <p class="syl-row"><strong>Class 12</strong><span>Relations &amp; functions, continuity &amp; differentiability, applications of derivatives, integrals, matrices &amp; determinants, vectors, 3D geometry, probability.</span></p>
       </div>
     </details>
 
@@ -658,7 +713,7 @@ a.contact-card:hover{transform:translateX(4px);background:#fff;box-shadow:0 18px
     <div class="faq-wrap reveal">
       <div class="faq-item open">
         <h3><button class="faq-q" id="faq-q1" type="button" aria-expanded="true" aria-controls="faq-a1"><span>Which classes do you teach?</span><span class="plus" aria-hidden="true"><svg class="icon"><use href="#ico-plus"/></svg></span></button></h3>
-        <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div class="faq-a-inner"><p>We teach mathematics for students from Class 6 to Class 12 — from building strong basics in middle school to focused board exam preparation in Classes 10 and 12.</p></div></div>
+        <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div class="faq-a-inner"><p>We teach mathematics for students from Class 6 to Class 10 — building strong basics through the foundation years in Classes 6 to 8, then focused board preparation in Classes 9 and 10.</p></div></div>
       </div>
       <div class="faq-item">
         <h3><button class="faq-q" id="faq-q2" type="button" aria-expanded="false" aria-controls="faq-a2"><span>Where is the coaching centre located?</span><span class="plus" aria-hidden="true"><svg class="icon"><use href="#ico-plus"/></svg></span></button></h3>
@@ -731,7 +786,7 @@ a.contact-card:hover{transform:translateX(4px);background:#fff;box-shadow:0 18px
           <label for="f-class">Class</label>
           <select id="f-class" name="class" required>
             <option value="" selected disabled>Select class</option>
-            <option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>Not sure yet</option>
+            <option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Not sure yet</option>
           </select>
         </div>
       </div>
@@ -757,7 +812,7 @@ a.contact-card:hover{transform:translateX(4px);background:#fff;box-shadow:0 18px
           <span class="brand-mark" aria-hidden="true">RD</span>
           <span class="brand-text"><strong>Ranty Dar</strong><small>Coaching</small></span>
         </a>
-        <p>Concept-first mathematics coaching in Kasba, Kolkata for Class 6–12. Clear explanations, steady practice and confidence that stays.</p>
+        <p>Concept-first mathematics coaching in Kasba, Kolkata for Class 6–10. Strong foundation years, focused board preparation and confidence that stays.</p>
       </div>
       <div class="footer-col">
         <h4>Explore</h4>
@@ -772,9 +827,8 @@ a.contact-card:hover{transform:translateX(4px);background:#fff;box-shadow:0 18px
       <div class="footer-col">
         <h4>Programs</h4>
         <ul>
-          <li><a href="#programs">Class 6–8 · Foundation</a></li>
+          <li><a href="#programs">Class 6–8 · Foundation Years</a></li>
           <li><a href="#programs">Class 9–10 · Board Years</a></li>
-          <li><a href="#programs">Class 11–12 · Senior Secondary</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -806,11 +860,28 @@ a.contact-card:hover{transform:translateX(4px);background:#fff;box-shadow:0 18px
   const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Header shadow on scroll
+  // Header shadow + scroll progress bar
   const header = $('#site-header');
-  const updateHeader = () => header.classList.toggle('scrolled', window.scrollY > 10);
-  updateHeader();
-  window.addEventListener('scroll', updateHeader, { passive: true });
+  const progress = $('#scroll-progress');
+  let scrollTick = false;
+  const onScroll = () => {
+    if (scrollTick) return;
+    scrollTick = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY || 0;
+      header.classList.toggle('scrolled', y > 10);
+      if (progress) {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const value = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+        progress.style.transform = 'scaleX(' + value.toFixed(4) + ')';
+        progress.style.opacity = y > 24 ? '1' : '0';
+      }
+      scrollTick = false;
+    });
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
 
   // Mobile navigation
   const menuBtn = $('#menu-toggle');
@@ -871,6 +942,214 @@ a.contact-card:hover{transform:translateX(4px);background:#fff;box-shadow:0 18px
       }
     });
   }
+
+  // Subtle pointer tilt + spotlight on program cards (desktop pointers only)
+  const finePointer = !reduceMotion && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (finePointer) {
+    $$('.program').forEach((card) => {
+      card.addEventListener('pointerenter', () => card.classList.add('is-tilting'));
+      card.addEventListener('pointermove', (event) => {
+        const rect = card.getBoundingClientRect();
+        const px = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+        const py = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+        card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+        card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+        card.style.transform = 'perspective(950px) rotateX(' + ((0.5 - py) * 3.4).toFixed(2) + 'deg) rotateY(' + ((px - 0.5) * 4.2).toFixed(2) + 'deg) translateY(-6px)';
+      });
+      const resetCard = () => {
+        card.classList.remove('is-tilting');
+        card.style.transform = '';
+        card.style.removeProperty('--mx');
+        card.style.removeProperty('--my');
+      };
+      card.addEventListener('pointerleave', resetCard);
+      card.addEventListener('pointercancel', resetCard);
+    });
+  }
+
+  // Live floating mathematics field: tiny pi, sigma, omega, numbers and operators
+  const initMathField = () => {
+    const canvas = $('#math-field');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const glyphs = ['π','π','π','π','Σ','Σ','Σ','Ω','Ω','Ω','∑','√','∞','θ','α','β','γ','λ','μ','Δ','ω','φ','≠','≈','±','×','÷','%','½','⅓','¼','¾','x²','x³','a²','b²','πr²','2πr','sin θ','cos θ','tan θ','0','1','2','3','4','5','6','7','8','9','∠','△','P(A)','30°','45°','60°','(a+b)²','a²+b²','0.5','1.5','2.5','AB','BC','PQ'];
+    const serifGlyphs = new Set(['π','Σ','Ω','∑','θ','α','β','γ','λ','μ','Δ','ω','φ','πr²','2πr','sin θ','cos θ','tan θ','x²','x³','P(A)','30°','45°','60°','(a+b)²','a²+b²']);
+    const lightCols = ['18,63,53','158,92,8','58,128,102','22,92,78'];
+    const darkCols = ['251,247,239','242,181,68','220,239,228'];
+    const pointer = { x: -9999, y: -9999, active: false };
+    let w = 0, h = 0, dpr = 1, particles = [], darkRanges = [], raf = 0, running = false, last = 0;
+    const rand = (min, max) => min + Math.random() * (max - min);
+    const pick = (arr) => arr[(Math.random() * arr.length) | 0];
+
+    const makeParticle = (x, y) => {
+      const glyph = pick(glyphs);
+      const serif = serifGlyphs.has(glyph) || Math.random() < 0.16;
+      return {
+        x, y, glyph, serif, size: rand(10, 21), weight: serif ? 600 : (Math.random() < 0.25 ? 700 : 600),
+        vx: rand(-0.10, 0.10), vy: rand(-0.17, -0.035), ix: 0, iy: 0,
+        rot: rand(-0.5, 0.5), vr: rand(-0.0035, 0.0035), spin: 0,
+        phase: rand(0, Math.PI * 2), float: rand(0.08, 0.28), speed: rand(0.00035, 0.0009),
+        alpha: rand(0.11, 0.27), lightCol: (Math.random() * lightCols.length) | 0, darkCol: (Math.random() * darkCols.length) | 0, boost: 0
+      };
+    };
+
+    const getDarkRanges = () => {
+      darkRanges = ['.method', '.site-footer'].map((selector) => {
+        const el = $(selector);
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return { top: r.top + window.scrollY, bottom: r.bottom + window.scrollY };
+      }).filter(Boolean);
+    };
+    const inDark = (docY) => {
+      for (let i = 0; i < darkRanges.length; i++) {
+        if (docY >= darkRanges[i].top && docY <= darkRanges[i].bottom) return true;
+      }
+      return false;
+    };
+
+    const draw = (dt, still) => {
+      ctx.clearRect(0, 0, w, h);
+      const now = performance.now();
+      const scrollY = window.scrollY || 0;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        if (!still) {
+          let target = 0;
+          if (pointer.active) {
+            const dx = p.x - pointer.x, dy = p.y - pointer.y;
+            const d2 = dx * dx + dy * dy, radius = 125;
+            if (d2 < radius * radius && d2 > 1) {
+              const d = Math.sqrt(d2), force = 1 - d / radius;
+              const push = force * force * 0.55 * dt;
+              p.ix += (dx / d) * push;
+              p.iy += (dy / d) * push;
+              p.rot += force * 0.012 * dt * (dx > 0 ? 1 : -1);
+              target = force;
+            }
+          }
+          p.boost += (target - p.boost) * Math.min(1, 0.12 * dt);
+          p.x += (p.vx + Math.cos(now * p.speed + p.phase) * p.float + p.ix) * dt;
+          p.y += (p.vy + Math.sin(now * p.speed * 1.25 + p.phase) * p.float + p.iy) * dt;
+          p.rot += (p.vr + p.spin) * dt;
+          p.ix *= Math.pow(0.9, dt);
+          p.iy *= Math.pow(0.9, dt);
+          p.spin *= Math.pow(0.93, dt);
+          const margin = 28;
+          if (p.x < -margin) p.x = w + margin; else if (p.x > w + margin) p.x = -margin;
+          if (p.y < -margin) p.y = h + margin; else if (p.y > h + margin) p.y = -margin;
+        }
+        const dark = inDark(p.y + scrollY);
+        const rgb = dark ? darkCols[p.darkCol] : lightCols[p.lightCol];
+        const alpha = Math.min(0.4, p.alpha + p.boost * 0.14);
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        const scale = 1 + p.boost * 0.3;
+        ctx.scale(scale, scale);
+        ctx.font = (p.serif ? 'italic 600 ' : p.weight + ' ') + p.size.toFixed(1) + 'px ' + (p.serif ? 'Fraunces, Georgia, serif' : 'Manrope, system-ui, sans-serif');
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = 'rgba(' + rgb + ',' + alpha.toFixed(3) + ')';
+        ctx.fillText(p.glyph, 0, 0);
+        ctx.restore();
+      }
+    };
+
+    const resize = () => {
+      w = window.innerWidth;
+      h = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.round(w * dpr));
+      canvas.height = Math.max(1, Math.round(h * dpr));
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = w < 640 ? 46 : w < 1000 ? 68 : Math.min(130, Math.round((w * h) / 12000));
+      particles = Array.from({ length: count }, () => makeParticle(rand(-10, w + 10), rand(-10, h + 10)));
+      getDarkRanges();
+      if (reduceMotion) draw(0, true);
+    };
+
+    const frame = (now) => {
+      if (!running) return;
+      if (!last) last = now;
+      const dt = Math.min(2.4, Math.max(0.2, (now - last) / 16.667));
+      last = now;
+      draw(dt, false);
+      raf = requestAnimationFrame(frame);
+    };
+    const start = () => {
+      if (running || reduceMotion) return;
+      running = true;
+      last = 0;
+      raf = requestAnimationFrame(frame);
+    };
+    const stop = () => {
+      running = false;
+      cancelAnimationFrame(raf);
+    };
+    const pulse = (x, y) => {
+      const radius = 190;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy);
+        if (d < radius && d > 1) {
+          const f = (1 - d / radius) * 4.8;
+          p.ix += (dx / d) * f;
+          p.iy += (dy / d) * f;
+          p.spin += (dx >= 0 ? 1 : -1) * f * 0.045;
+          p.boost = Math.min(1, p.boost + (1 - d / radius) * 0.55);
+        }
+      }
+    };
+
+    if (!reduceMotion) {
+      window.addEventListener('pointermove', (event) => {
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+        pointer.active = true;
+      }, { passive: true });
+      window.addEventListener('pointerdown', (event) => {
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+        pointer.active = true;
+        pulse(event.clientX, event.clientY);
+      }, { passive: true });
+      const release = (event) => {
+        if (!event || event.pointerType === 'touch' || event.type === 'blur') pointer.active = false;
+      };
+      window.addEventListener('pointerup', release, { passive: true });
+      window.addEventListener('pointercancel', release, { passive: true });
+      window.addEventListener('blur', release);
+      document.addEventListener('mouseleave', () => { pointer.active = false; });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stop();
+        else start();
+      });
+    }
+
+    let resizeTimer = 0;
+    window.addEventListener('resize', () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        resize();
+        if (!reduceMotion) last = 0;
+      }, 120);
+    }, { passive: true });
+    resize();
+    if (!reduceMotion) start();
+    window.addEventListener('load', getDarkRanges);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        getDarkRanges();
+        if (reduceMotion) draw(0, true);
+      });
+    }
+    window.setTimeout(getDarkRanges, 1400);
+  };
+  initMathField();
 
   // FAQ accordion
   $$('.faq-q').forEach((btn) => {
