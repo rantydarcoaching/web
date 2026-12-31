@@ -93,7 +93,7 @@ section[id]{scroll-margin-top:var(--header-h)}
 .brand-text strong{font-size:17px;font-weight:800;letter-spacing:-.025em}
 .brand-text small{margin-top:4px;font-size:9.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
 .nav{display:flex;align-items:center;gap:28px}
-.nav-list{display:flex;align-items:center;gap:26px;list-style:none;margin:0;padding:0}
+.nav-list{display:flex;align-items:center;gap:22px;list-style:none;margin:0;padding:0}
 .nav-link{position:relative;display:inline-block;padding:6px 0;color:var(--ink-soft);font-size:14px;font-weight:700;text-decoration:none;transition:color .2s}
 .nav-link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:#0d0d0d;transform:scaleX(0);transform-origin:left;transition:transform .25s}
 .nav-link:hover,.nav-link[aria-current="true"]{color:var(--ink)}
@@ -355,6 +355,108 @@ a.contact-card:hover{transform:translateX(4px);background:#fff;box-shadow:0 18px
 .mobile-bar a{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 6px;border-radius:12px;background:#f0f0f0;color:#0d0d0d;font-size:13px;font-weight:800;text-decoration:none}
 .mobile-bar a.wa{background:#0d0d0d;color:#fff}
 
+
+/* ============ PAPER GRAIN ============ */
+body::before{content:"";position:fixed;inset:0;z-index:65;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px 180px}
+
+/* ============ DIARY POLISH & CHALK-LINE DRAWING ============ */
+.hero-art{perspective:1500px}
+.diary-book{transform:rotateY(-4deg) rotateX(1.4deg);transform-origin:55% 45%;transition:transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .7s}
+.diary:hover .diary-book,.diary:focus-within .diary-book{transform:rotateY(0deg) rotateX(0deg)}
+.diary-viewport{position:relative}
+.diary-viewport::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:23px;background:linear-gradient(90deg,rgba(13,13,13,.09) 0,rgba(13,13,13,0) 5%,rgba(255,255,255,0) 90%,rgba(13,13,13,.06) 100%);box-shadow:inset 14px 0 18px -16px rgba(0,0,0,.3)}
+.diary.has-motion .diary-page .graph .curve,.diary.has-motion .diary-page .graph .thin{stroke-dasharray:var(--len,0);stroke-dashoffset:var(--len,0)}
+.diary.has-motion .diary-page.is-active .graph .curve,.diary.has-motion .diary-page.is-active .graph .thin{stroke-dashoffset:0;transition:stroke-dashoffset 1.25s cubic-bezier(.3,.6,.25,1) var(--draw-delay,0s)}
+.diary.has-motion .diary-page .graph .dot{transform-box:fill-box;transform-origin:center;opacity:0}
+.diary.has-motion .diary-page.is-active .graph .dot{animation:dotPop .42s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--dot-delay,.7s)}
+@keyframes dotPop{0%{opacity:0;transform:scale(.2)}60%{opacity:1;transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
+
+/* ============ GRAPH LAB (MINI GRAPHING CALCULATOR) ============ */
+.graphlab{background:#fff;border-bottom:1px solid var(--line)}
+.graphlab .section-head{margin-bottom:clamp(28px,3.4vw,42px)}
+.calc{display:grid;grid-template-columns:minmax(270px,350px) minmax(0,1fr);overflow:hidden;border:1px solid rgba(13,13,13,.16);border-radius:26px;background:#fff;box-shadow:0 36px 70px -46px rgba(0,0,0,.45)}
+.calc-panel{display:flex;flex-direction:column;min-width:0;border-right:1px solid var(--line);background:#fafafa}
+.calc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 12px;border-bottom:1px solid var(--line);color:var(--ink-soft);font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.calc-count{letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.calc-list{display:grid;align-content:start;gap:9px;padding:14px 14px 6px;max-height:392px;overflow-y:auto;scrollbar-width:thin}
+.calc-row{display:grid;grid-template-columns:34px minmax(0,1fr) 32px;align-items:start;gap:6px;padding:7px 7px 7px 8px;border:1px solid var(--line);border-radius:14px;background:#fff;transition:border-color .2s,box-shadow .2s,background .2s}
+.calc-row:focus-within{border-color:rgba(13,13,13,.5);box-shadow:0 0 0 3px rgba(13,13,13,.06)}
+.calc-row.has-error{border-color:rgba(13,13,13,.42);background:#f7f7f7}
+.calc-row.is-flash{animation:calcFlash .5s ease}
+@keyframes calcFlash{0%{background:#e8e8e8}100%{background:#fff}}
+.calc-swatch{width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:10px;background:#fafafa;display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s}
+.calc-swatch:hover{background:#0d0d0d;border-color:#0d0d0d}
+.calc-swatch svg{width:24px;height:10px;overflow:visible}
+.calc-swatch line{stroke:#0d0d0d;stroke-width:2.8;stroke-linecap:round;fill:none}
+.calc-row[data-style="1"] .calc-swatch line{stroke-dasharray:7 4;stroke-width:2.4}
+.calc-row[data-style="2"] .calc-swatch line{stroke-dasharray:.1 5.4;stroke-width:3.2}
+.calc-row[data-style="3"] .calc-swatch line{stroke:#7a7a7a;stroke-width:4.4}
+.calc-row[data-style="4"] .calc-swatch line{stroke:#6f6f6f;stroke-width:2.2;stroke-dasharray:9 3.5 1.5 3.5}
+.calc-swatch:hover line{stroke:#fff!important}
+.calc-row[data-style="1"] .calc-swatch:hover line{stroke-dasharray:7 4}
+.calc-row[data-style="2"] .calc-swatch:hover line{stroke-dasharray:.1 5.4}
+.calc-row[data-style="4"] .calc-swatch:hover line{stroke-dasharray:9 3.5 1.5 3.5}
+.calc-field{min-width:0}
+.calc-input{display:block;width:100%;padding:5px 2px 3px;border:0;outline:none;background:transparent;color:var(--ink);font-family:var(--serif);font-size:18.5px;font-style:italic;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.calc-input::placeholder{color:#9a9a9a;font-weight:600}
+.calc-input:focus-visible{outline:none}
+.calc-msg{display:none;margin:1px 0 2px;color:var(--ink-soft);font-size:11.5px;font-weight:700;line-height:1.45}
+.calc-row.has-error .calc-msg{display:block}
+.calc-del{width:32px;height:32px;padding:0;border:1px solid transparent;border-radius:10px;background:none;color:var(--ink-soft);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.calc-del:hover{background:#0d0d0d;border-color:#0d0d0d;color:#fff}
+.calc-del .icon{width:14px;height:14px;stroke-width:2.4}
+.calc-empty{display:none;margin:0;padding:6px 4px 8px;color:var(--ink-soft);font-size:13px;line-height:1.6}
+.calc-empty.show{display:block}
+.calc-actions{display:flex;align-items:center;gap:8px;padding:12px 14px 12px;margin-top:auto}
+.calc-addbtn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 14px;border:1px dashed rgba(13,13,13,.34);border-radius:12px;background:#fff;color:var(--ink);font-size:13px;font-weight:800;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.calc-addbtn:hover:not(:disabled){background:#0d0d0d;border-color:#0d0d0d;border-style:solid;color:#fff}
+.calc-addbtn:disabled{opacity:.42;cursor:not-allowed}
+.calc-addbtn .icon{width:15px;height:15px;stroke-width:2.6}
+.calc-clearbtn{padding:11px 10px;border:0;border-radius:12px;background:none;color:var(--ink-soft);font-size:12.5px;font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.calc-clearbtn:hover{color:#000}
+.calc-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:12px 14px 16px;border-top:1px dashed var(--line)}
+.calc-chips-label{flex-basis:100%;margin-bottom:1px;color:var(--ink-soft);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.calc-chip{padding:6px 11px;border:1px solid var(--line-strong);border-radius:999px;background:#fff;color:var(--ink);font-family:var(--serif);font-size:13px;font-style:italic;font-weight:600;line-height:1.2;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.calc-chip:hover{background:#0d0d0d;border-color:#0d0d0d;color:#fff;transform:translateY(-1px)}
+.calc-stage{position:relative;min-width:0;height:560px;background:#fff}
+.calc-stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:grab;touch-action:none;outline:none}
+.calc-stage canvas:focus-visible{outline:2px solid #0d0d0d;outline-offset:-4px;border-radius:6px}
+.calc-stage.is-dragging canvas{cursor:grabbing}
+.calc-hint{position:absolute;top:14px;left:14px;z-index:3;margin:0;padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.9);color:var(--ink-soft);font-size:11.5px;font-weight:700;line-height:1.3;pointer-events:none}
+.calc-tools{position:absolute;top:14px;right:14px;z-index:3;display:flex;flex-direction:column;gap:6px}
+.calc-tool{width:38px;height:38px;padding:0;border:1px solid rgba(13,13,13,.18);border-radius:12px;background:rgba(255,255,255,.94);color:#0d0d0d;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 22px -16px rgba(0,0,0,.4);transition:background .2s,color .2s,border-color .2s,transform .2s}
+.calc-tool:hover{background:#0d0d0d;border-color:#0d0d0d;color:#fff}
+.calc-tool:active{transform:scale(.94)}
+.calc-tool .icon{width:17px;height:17px;stroke-width:2.4}
+.calc-readout{position:absolute;left:14px;bottom:14px;z-index:3;max-width:calc(100% - 28px);margin:0;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.93);color:var(--ink);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;opacity:0;transition:opacity .2s;box-shadow:0 10px 24px -18px rgba(0,0,0,.4)}
+.calc-readout.on{opacity:1}
+@media (hover:none){.calc-hint{display:none}}
+@media (max-width:900px){
+  .calc{grid-template-columns:minmax(0,1fr)}
+  .calc-panel{border-right:0;border-bottom:1px solid var(--line)}
+  .calc-list{max-height:310px}
+  .calc-stage{height:440px}
+}
+@media (max-width:560px){
+  .calc{border-radius:22px}
+  .calc-stage{height:380px}
+  .calc-tools{top:10px;right:10px;flex-direction:row}
+  .calc-tool{width:36px;height:36px;border-radius:11px}
+  .calc-readout{left:10px;bottom:10px}
+}
+
+/* ============ BACK TO TOP ============ */
+.to-top{position:fixed;right:22px;bottom:24px;z-index:85;width:46px;height:46px;padding:0;border:1px solid rgba(13,13,13,.18);border-radius:50%;background:#0d0d0d;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 18px 34px -18px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,transform .3s,visibility .3s,background .2s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:#262626}
+.to-top .icon{width:19px;height:19px;stroke-width:2.4}
+@media (max-width:980px){
+  .hero-art{perspective:none}
+  .diary-book,.diary:hover .diary-book,.diary:focus-within .diary-book{transform:none}
+}
+@media (max-width:760px){
+  .to-top{right:14px;bottom:calc(84px + env(safe-area-inset-bottom));width:42px;height:42px}
+}
 /* ============ REVEAL ============ */
 .reveal{transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
 .reveal.reveal-ready{opacity:0;transform:translateY(22px)}
@@ -454,6 +556,10 @@ a.contact-card:hover{transform:translateX(4px);background:#fff;box-shadow:0 18px
   .reveal.reveal-ready{opacity:1;transform:none}
   .diary-track{transition:none}
   .diary-progress{display:none}
+  .diary-book,.diary:hover .diary-book,.diary:focus-within .diary-book{transform:none!important;transition:none!important}
+  .diary.has-motion .diary-page .graph .curve,.diary.has-motion .diary-page .graph .thin{stroke-dasharray:none!important;stroke-dashoffset:0!important;transition:none!important}
+  .diary.has-motion .diary-page .graph .dot{animation:none!important;opacity:1!important;transform:none!important}
+  .to-top{transition:none!important}
 }
 
 </style>
@@ -513,6 +619,9 @@ a.contact-card:hover{transform:translateX(4px);background:#fff;box-shadow:0 18px
   <symbol id="ico-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
   <symbol id="ico-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></symbol>
   <symbol id="ico-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="ico-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="ico-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="ico-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
 </svg>
 <a class="skip-link" href="#main">Skip to main content</a>
 <canvas class="math-field" id="math-field" aria-hidden="true"></canvas>
@@ -531,6 +640,7 @@ a.contact-card:hover{transform:translateX(4px);background:#fff;box-shadow:0 18px
         <li><a class="nav-link" href="#home">Home</a></li>
         <li><a class="nav-link" href="#about">About</a></li>
         <li><a class="nav-link" href="#programs">Programs</a></li>
+        <li><a class="nav-link" href="#graph-lab">Graph lab</a></li>
         <li><a class="nav-link" href="#method">Method</a></li>
         <li><a class="nav-link" href="#faq">FAQ</a></li>
         <li><a class="nav-link" href="#contact">Contact</a></li>
@@ -877,6 +987,55 @@ a.contact-card:hover{transform:translateX(4px);background:#fff;box-shadow:0 18px
   </div>
 </section>
 
+<!-- GRAPH LAB -->
+<section class="section graphlab" id="graph-lab" aria-labelledby="graphlab-title">
+  <div class="wrap">
+    <div class="section-head section-head--center reveal">
+      <p class="eyebrow">Graph lab · Try it live</p>
+      <h2 id="graphlab-title">Type an equation. Watch it come alive.</h2>
+      <p>A tiny graphing calculator for the classroom — plot straight lines, parabolas, trigonometric waves and more. Tap a swatch to change a line’s style, drag the grid to pan, and scroll or pinch to zoom.</p>
+    </div>
+
+    <div class="calc reveal">
+      <div class="calc-panel">
+        <div class="calc-head">
+          <span>Equations</span>
+          <span class="calc-count" id="calc-count">3 of 6</span>
+        </div>
+        <div class="calc-list" id="calc-list" aria-label="Equation list"></div>
+        <div class="calc-actions">
+          <button class="calc-addbtn" id="calc-add" type="button"><svg class="icon" aria-hidden="true"><use href="#ico-plus"/></svg> Add equation</button>
+          <button class="calc-clearbtn" id="calc-clear" type="button">Clear</button>
+        </div>
+        <div class="calc-chips" aria-label="Quick examples">
+          <span class="calc-chips-label">Try an example</span>
+          <button class="calc-chip" type="button" data-expr="y = x^2">y = x²</button>
+          <button class="calc-chip" type="button" data-expr="y = x^3 - 3x">y = x³ − 3x</button>
+          <button class="calc-chip" type="button" data-expr="y = sin(x)">y = sin(x)</button>
+          <button class="calc-chip" type="button" data-expr="y = sqrt(x)">y = √x</button>
+          <button class="calc-chip" type="button" data-expr="y = 1/x">y = 1/x</button>
+          <button class="calc-chip" type="button" data-expr="y = abs(x)">y = |x|</button>
+          <button class="calc-chip" type="button" data-expr="y = 2^x">y = 2^x</button>
+          <button class="calc-chip" type="button" data-expr="x = 2">x = 2</button>
+        </div>
+      </div>
+
+      <div class="calc-stage" id="calc-stage">
+        <canvas id="calc-canvas" tabindex="0" role="img" aria-describedby="calc-help" aria-label="Interactive graph of the equations in the list. Drag or use the arrow keys to pan; use the zoom buttons, mouse wheel, pinch or plus and minus keys to zoom."></canvas>
+        <p class="calc-hint" aria-hidden="true">Drag to pan · Scroll to zoom</p>
+        <div class="calc-tools" role="group" aria-label="Graph controls">
+          <button class="calc-tool" id="calc-zoom-in" type="button" aria-label="Zoom in" title="Zoom in"><svg class="icon" aria-hidden="true"><use href="#ico-plus"/></svg></button>
+          <button class="calc-tool" id="calc-zoom-out" type="button" aria-label="Zoom out" title="Zoom out"><svg class="icon" aria-hidden="true"><use href="#ico-minus"/></svg></button>
+          <button class="calc-tool" id="calc-reset" type="button" aria-label="Reset the view" title="Reset view"><svg class="icon" aria-hidden="true"><use href="#ico-reset"/></svg></button>
+        </div>
+        <p class="calc-readout" id="calc-readout" aria-hidden="true"></p>
+        <p class="sr-only" id="calc-help">Type an equation such as y = x^2 - 5x + 6, y = 2x + 1, y = sin(x) or x = 2. Drag the graph or use the arrow keys to pan. Use the plus and minus keys, the zoom buttons, the mouse wheel or a pinch to zoom.</p>
+        <p class="sr-only" id="calc-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- METHOD -->
 <section class="section method" id="method" aria-labelledby="method-title">
   <div class="wrap">
@@ -1050,6 +1209,7 @@ a.contact-card:hover{transform:translateX(4px);background:#fff;box-shadow:0 18px
           <li><a href="#home">Home</a></li>
           <li><a href="#about">About us</a></li>
           <li><a href="#programs">Classes</a></li>
+          <li><a href="#graph-lab">Graph lab</a></li>
           <li><a href="#method">Our method</a></li>
           <li><a href="#faq">FAQ</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -1078,11 +1238,13 @@ a.contact-card:hover{transform:translateX(4px);background:#fff;box-shadow:0 18px
   </div>
 </footer>
 
+<button class="to-top" id="to-top" type="button" aria-label="Back to top" title="Back to top"><svg class="icon" aria-hidden="true"><use href="#ico-up"/></svg></button>
+
 <!-- MOBILE QUICK BAR -->
-<nav class="mobile-bar" aria-label="Quick contact">
+<nav class="mobile-bar" aria-label="Quick actions">
   <a href="tel:+918918372612"><svg class="icon" aria-hidden="true"><use href="#ico-phone"/></svg>Call</a>
   <a class="wa" href="https://wa.me/918918372612?text=Hi%20Ranty%20Dar%20Coaching%2C%20I%27d%20like%20to%20know%20more%20about%20maths%20classes." target="_blank" rel="noopener noreferrer"><svg class="icon icon--fill" aria-hidden="true"><use href="#ico-wa"/></svg>WhatsApp</a>
-  <a href="#contact"><svg class="icon" aria-hidden="true"><use href="#ico-chat"/></svg>Enquire</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Ranty+Dar+Coaching,+Kasba,+Kolkata" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#ico-directions"/></svg>Directions</a>
 </nav>
 
 <script>
@@ -1095,6 +1257,7 @@ a.contact-card:hover{transform:translateX(4px);background:#fff;box-shadow:0 18px
   // Header shadow + scroll progress bar
   const header = $('#site-header');
   const progress = $('#scroll-progress');
+  const toTop = $('#to-top');
   let scrollTick = false;
   const onScroll = () => {
     if (scrollTick) return;
@@ -1108,12 +1271,18 @@ a.contact-card:hover{transform:translateX(4px);background:#fff;box-shadow:0 18px
         progress.style.transform = 'scaleX(' + value.toFixed(4) + ')';
         progress.style.opacity = y > 24 ? '1' : '0';
       }
+      if (toTop) toTop.classList.toggle('show', y > 620);
       scrollTick = false;
     });
   };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
+  if (toTop) {
+    toTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  }
 
   // Mobile navigation
   const menuBtn = $('#menu-toggle');
@@ -1460,6 +1629,29 @@ a.contact-card:hover{transform:translateX(4px);background:#fff;box-shadow:0 18px
 
     if (book) book.style.setProperty('--diary-duration', DURATION + 'ms');
 
+    // Chalk-line drawing for the active page's graph (skipped when reduced motion is requested)
+    if (!reduceMotion) {
+      let hasLengths = false;
+      slides.forEach((slide) => {
+        $$('.curve, .thin', slide).forEach((el, i) => {
+          let len = 0;
+          try { len = el.getTotalLength(); } catch (err) { len = 0; }
+          if (len && isFinite(len)) {
+            el.style.setProperty('--len', len.toFixed(1));
+            el.style.setProperty('--draw-delay', (0.12 + i * 0.1).toFixed(2) + 's');
+            hasLengths = true;
+          }
+        });
+        $$('.dot', slide).forEach((dot, i) => {
+          dot.style.setProperty('--dot-delay', (0.62 + i * 0.07).toFixed(2) + 's');
+        });
+      });
+      if (hasLengths) {
+        diary.classList.add('has-motion');
+        void track.offsetWidth;
+      }
+    }
+
     const dots = slides.map((slide, i) => {
       const dot = document.createElement('button');
       dot.type = 'button';
@@ -1490,6 +1682,7 @@ a.contact-card:hover{transform:translateX(4px);background:#fff;box-shadow:0 18px
       track.style.transform = 'translateX(-' + (index * 100) + '%)';
       slides.forEach((slide, i) => {
         const active = i === index;
+        slide.classList.toggle('is-active', active);
         if (active) slide.removeAttribute('aria-hidden');
         else slide.setAttribute('aria-hidden', 'true');
       });
@@ -1552,7 +1745,763 @@ a.contact-card:hover{transform:translateX(4px);background:#fff;box-shadow:0 18px
   };
   initDiary();
 
-  // FAQ accordion (one answer open at a time; keyboard friendly)
+  // Graph lab: a small Desmos-style graphing calculator (y = f(x) and vertical lines x = c)
+  const initGraphLab = () => {
+    const root = $('#graph-lab');
+    if (!root) return;
+    const listEl = $('#calc-list');
+    const stage = $('#calc-stage');
+    const canvas = $('#calc-canvas');
+    const readout = $('#calc-readout');
+    const statusEl = $('#calc-status');
+    const addBtn = $('#calc-add');
+    const clearBtn = $('#calc-clear');
+    const countEl = $('#calc-count');
+    if (!listEl || !stage || !canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const MAX_ROWS = 6;
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    const view = { cx: 0, cy: 0, ppu: 46, ready: false };
+    const STYLES = [
+      { color: '#0d0d0d', width: 2.8, dash: [], cap: 'round' },
+      { color: '#0d0d0d', width: 2.4, dash: [9, 6], cap: 'round' },
+      { color: '#0d0d0d', width: 3.2, dash: [0.1, 7], cap: 'round' },
+      { color: '#7a7a7a', width: 4.4, dash: [], cap: 'round' },
+      { color: '#6f6f6f', width: 2.2, dash: [11, 4, 2, 4], cap: 'round' }
+    ];
+    const rows = [];
+    const pointers = new Map();
+    let w = 0, h = 0, dpr = 1, raf = 0;
+    let hover = null;
+    let snap = null;
+    let drag = null;
+    let pinch = null;
+
+    // ---------- Equation parser ----------
+    const CONSTS = { pi: Math.PI, e: Math.E, tau: Math.PI * 2 };
+    const FUNCS = {
+      sin: Math.sin, cos: Math.cos, tan: Math.tan, asin: Math.asin, acos: Math.acos, atan: Math.atan,
+      sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh, sqrt: Math.sqrt, cbrt: Math.cbrt, abs: Math.abs,
+      ln: Math.log, log: Math.log10, log10: Math.log10, log2: Math.log2, exp: Math.exp,
+      floor: Math.floor, ceil: Math.ceil, round: Math.round, sign: Math.sign
+    };
+
+    const normalize = (raw) => String(raw)
+      .replace(/[−–—]/g, '-')
+      .replace(/[×·∙]/g, '*')
+      .replace(/÷/g, '/')
+      .replace(/π/g, 'pi')
+      .replace(/√/g, 'sqrt')
+      .replace(/²/g, '^2')
+      .replace(/³/g, '^3')
+      .replace(/½/g, '(1/2)')
+      .replace(/¼/g, '(1/4)')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    const tokenize = (src) => {
+      const tokens = [];
+      let i = 0;
+      while (i < src.length) {
+        const c = src[i];
+        if (c === ' ') { i++; continue; }
+        if ((c >= '0' && c <= '9') || c === '.') {
+          let j = i;
+          while (j < src.length && ((src[j] >= '0' && src[j] <= '9') || src[j] === '.')) j++;
+          const chunk = src.slice(i, j);
+          if (!/^(\d+\.?\d*|\.\d+)$/.test(chunk)) throw new Error('Check the number "' + chunk + '".');
+          tokens.push({ t: 'num', v: parseFloat(chunk) });
+          i = j;
+          continue;
+        }
+        if (/[a-zA-Z]/.test(c)) {
+          let j = i;
+          while (j < src.length && /[a-zA-Z]/.test(src[j])) j++;
+          const word = src.slice(i, j);
+          const lower = word.toLowerCase();
+          const known = (w) => w === 'x' || Object.prototype.hasOwnProperty.call(FUNCS, w) || Object.prototype.hasOwnProperty.call(CONSTS, w);
+          if (known(lower)) {
+            tokens.push({ t: 'id', v: lower, raw: word });
+          } else {
+            // Split glued symbols such as "pix" (pi × x) or "xsin" into known pieces
+            const pieces = [];
+            let k = 0;
+            while (k < lower.length) {
+              let match = '';
+              for (let len = Math.min(6, lower.length - k); len >= 1; len--) {
+                const piece = lower.slice(k, k + len);
+                if (known(piece)) { match = piece; break; }
+              }
+              if (!match) break;
+              pieces.push(match);
+              k += match.length;
+            }
+            if (k === lower.length && pieces.length > 1) pieces.forEach((p) => tokens.push({ t: 'id', v: p, raw: p }));
+            else tokens.push({ t: 'id', v: lower, raw: word });
+          }
+          i = j;
+          continue;
+        }
+        if (c === '[' || c === '{') { tokens.push({ t: '(' }); i++; continue; }
+        if (c === ']' || c === '}') { tokens.push({ t: ')' }); i++; continue; }
+        if ('+-*/^()'.includes(c)) { tokens.push({ t: c }); i++; continue; }
+        throw new Error('Unexpected character "' + c + '".');
+      }
+      return tokens;
+    };
+
+    const parseMath = (src) => {
+      const tokens = tokenize(src);
+      let pos = 0;
+      const peek = () => tokens[pos];
+      const next = () => tokens[pos++];
+      const num = (v) => ({ fn: () => v, hasX: false });
+
+      const parsePrimary = () => {
+        const tk = peek();
+        if (!tk) throw new Error('The equation looks incomplete.');
+        if (tk.t === 'num') { next(); return num(tk.v); }
+        if (tk.t === 'id') {
+          next();
+          const name = tk.v;
+          if (Object.prototype.hasOwnProperty.call(FUNCS, name)) {
+            if (!peek() || peek().t !== '(') throw new Error('Write "' + name + '" with brackets, e.g. ' + name + '(x).');
+            next();
+            const arg = parseExpr();
+            if (!peek() || peek().t !== ')') throw new Error('Close the bracket after ' + name + '(…).');
+            next();
+            const f = FUNCS[name];
+            const a = arg;
+            return { fn: (x) => f(a.fn(x)), hasX: a.hasX };
+          }
+          if (name === 'x') return { fn: (x) => x, hasX: true };
+          if (Object.prototype.hasOwnProperty.call(CONSTS, name)) return num(CONSTS[name]);
+          throw new Error('Unknown symbol "' + (tk.raw || name) + '". Use x as the variable.');
+        }
+        if (tk.t === '(') {
+          next();
+          const inside = parseExpr();
+          if (!peek() || peek().t !== ')') throw new Error('Close the bracket to finish the equation.');
+          next();
+          return inside;
+        }
+        throw new Error('The equation looks incomplete.');
+      };
+
+      const parsePower = () => {
+        const base = parsePrimary();
+        if (peek() && peek().t === '^') {
+          next();
+          const exp = parseUnary();
+          const a = base, b = exp;
+          return { fn: (x) => Math.pow(a.fn(x), b.fn(x)), hasX: a.hasX || b.hasX };
+        }
+        return base;
+      };
+
+      const parseUnary = () => {
+        const tk = peek();
+        if (tk && tk.t === '-') { next(); const a = parseUnary(); return { fn: (x) => -a.fn(x), hasX: a.hasX }; }
+        if (tk && tk.t === '+') { next(); return parseUnary(); }
+        return parsePower();
+      };
+
+      const parseTerm = () => {
+        let node = parseUnary();
+        while (peek()) {
+          const t = peek().t;
+          if (t === '*' || t === '/') {
+            next();
+            const right = parseUnary();
+            const a = node, b = right;
+            node = t === '*'
+              ? { fn: (x) => a.fn(x) * b.fn(x), hasX: a.hasX || b.hasX }
+              : { fn: (x) => a.fn(x) / b.fn(x), hasX: a.hasX || b.hasX };
+          } else if (t === 'num' || t === 'id' || t === '(') {
+            // implicit multiplication: 2x, 3(x + 1), (x + 1)(x - 1), 2sin(x)
+            const right = parsePower();
+            const a = node, b = right;
+            node = { fn: (x) => a.fn(x) * b.fn(x), hasX: a.hasX || b.hasX };
+          } else break;
+        }
+        return node;
+      };
+
+      const parseExpr = () => {
+        let node = parseTerm();
+        while (peek() && (peek().t === '+' || peek().t === '-')) {
+          const op = next().t;
+          const right = parseTerm();
+          const a = node, b = right;
+          node = op === '+'
+            ? { fn: (x) => a.fn(x) + b.fn(x), hasX: a.hasX || b.hasX }
+            : { fn: (x) => a.fn(x) - b.fn(x), hasX: a.hasX || b.hasX };
+        }
+        return node;
+      };
+
+      const result = parseExpr();
+      if (pos < tokens.length) {
+        const tk = tokens[pos];
+        throw new Error('Check the equation near "' + (tk.raw || tk.v || tk.t) + '".');
+      }
+      return result;
+    };
+
+    const parseInput = (raw) => {
+      let src = normalize(raw);
+      if (!src) return { kind: 'empty' };
+      const eq = src.indexOf('=');
+      if (eq >= 0) {
+        if (src.indexOf('=', eq + 1) >= 0) throw new Error('Use only one "=" in an equation.');
+        const lhs = src.slice(0, eq).trim().toLowerCase().replace(/\s+/g, '');
+        const rhs = src.slice(eq + 1).trim();
+        if (!rhs) throw new Error('Add an expression after "=".');
+        if (lhs === 'x') {
+          const node = parseMath(rhs);
+          if (node.hasX) throw new Error('For a vertical line write x = a number, e.g. x = 2.');
+          const xVal = node.fn(0);
+          if (!isFinite(xVal)) throw new Error('That vertical line has no finite position.');
+          return { kind: 'vertical', x: xVal };
+        }
+        if (lhs !== 'y' && lhs !== 'f(x)' && lhs !== 'g(x)' && lhs !== 'h(x)') throw new Error('Start with "y =" or "x =".');
+        src = rhs;
+      }
+      const node = parseMath(src);
+      return { kind: 'fn', fn: node.fn, hasX: node.hasX };
+    };
+
+    // ---------- Rows ----------
+    const requestDraw = () => { if (!raf) raf = requestAnimationFrame(draw); };
+
+    const evaluateRow = (row) => {
+      row.raw = row.input.value;
+      try {
+        row.parsed = parseInput(row.raw);
+        row.el.classList.remove('has-error');
+        row.input.removeAttribute('aria-invalid');
+        row.msg.textContent = '';
+      } catch (err) {
+        row.parsed = { kind: 'error' };
+        row.el.classList.add('has-error');
+        row.input.setAttribute('aria-invalid', 'true');
+        row.msg.textContent = err && err.message ? err.message : 'Check this equation.';
+      }
+    };
+
+    const refreshMeta = () => {
+      if (countEl) countEl.textContent = rows.length + ' of ' + MAX_ROWS;
+      rows.forEach((r, i) => r.input.setAttribute('aria-label', 'Equation ' + (i + 1)));
+      if (addBtn) addBtn.disabled = rows.length >= MAX_ROWS;
+      let empty = $('.calc-empty', listEl);
+      if (!rows.length) {
+        if (!empty) {
+          empty = document.createElement('p');
+          empty.className = 'calc-empty';
+          empty.textContent = 'No equations yet. Add one below or tap an example.';
+          listEl.appendChild(empty);
+        }
+        empty.classList.add('show');
+      } else if (empty) {
+        empty.classList.remove('show');
+      }
+      if (statusEl) {
+        const plotted = rows.filter((r) => r.parsed.kind === 'fn' || r.parsed.kind === 'vertical').length;
+        const errors = rows.filter((r) => r.parsed.kind === 'error').length;
+        const text = 'Graph updated: ' + plotted + ' equation' + (plotted === 1 ? '' : 's') + ' plotted' + (errors ? ', ' + errors + ' need' + (errors === 1 ? 's' : '') + ' fixing' : '') + '.';
+        if (statusEl.textContent !== text) statusEl.textContent = text;
+      }
+    };
+
+    const removeRow = (row) => {
+      const idx = rows.indexOf(row);
+      if (idx < 0) return;
+      const hadFocus = row.el.contains(document.activeElement);
+      rows.splice(idx, 1);
+      row.el.remove();
+      refreshMeta();
+      requestDraw();
+      if (hadFocus) {
+        const nextInput = rows[idx] ? rows[idx].input : rows[idx - 1] ? rows[idx - 1].input : null;
+        if (nextInput) nextInput.focus();
+        else if (addBtn) addBtn.focus();
+      }
+    };
+
+    const addRow = (raw, styleIndex, focus) => {
+      if (rows.length >= MAX_ROWS) return null;
+      const style = typeof styleIndex === 'number' ? ((styleIndex % STYLES.length) + STYLES.length) % STYLES.length : rows.length % STYLES.length;
+      const el = document.createElement('div');
+      el.className = 'calc-row';
+      el.dataset.style = String(style);
+      el.innerHTML = '<button class="calc-swatch" type="button" aria-label="Change line style" title="Change line style"><svg viewBox="0 0 24 10" aria-hidden="true"><line x1="2" y1="5" x2="22" y2="5"/></svg></button>' +
+        '<div class="calc-field"><input class="calc-input" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="e.g. y = x^2 - 4" aria-label="Equation"><p class="calc-msg" aria-live="polite"></p></div>' +
+        '<button class="calc-del" type="button" aria-label="Remove equation"><svg class="icon" aria-hidden="true"><use href="#ico-x"/></svg></button>';
+      const input = $('.calc-input', el);
+      const msg = $('.calc-msg', el);
+      const row = { el, input, msg, style, parsed: { kind: 'empty' }, raw: '' };
+      rows.push(row);
+      listEl.appendChild(el);
+      input.value = raw || '';
+      const update = () => { evaluateRow(row); refreshMeta(); requestDraw(); };
+      input.addEventListener('input', update);
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          if (rows.length < MAX_ROWS) {
+            evaluateRow(row);
+            refreshMeta();
+            requestDraw();
+            const added = addRow('', undefined, true);
+            if (added) { refreshMeta(); requestDraw(); }
+          }
+        }
+      });
+      $('.calc-swatch', el).addEventListener('click', () => {
+        row.style = (row.style + 1) % STYLES.length;
+        el.dataset.style = String(row.style);
+        requestDraw();
+      });
+      $('.calc-del', el).addEventListener('click', () => removeRow(row));
+      evaluateRow(row);
+      refreshMeta();
+      requestDraw();
+      if (focus) input.focus();
+      return row;
+    };
+
+    if (addBtn) addBtn.addEventListener('click', () => {
+      const row = addRow('', undefined, true);
+      if (row) { refreshMeta(); requestDraw(); }
+    });
+    if (clearBtn) clearBtn.addEventListener('click', () => {
+      while (rows.length) {
+        const row = rows.pop();
+        row.el.remove();
+      }
+      refreshMeta();
+      requestDraw();
+      if (addBtn) addBtn.focus();
+    });
+    $$('.calc-chip', root).forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const expr = chip.getAttribute('data-expr') || '';
+        let target = rows.find((r) => !r.input.value.trim());
+        if (!target && rows.length < MAX_ROWS) target = addRow(expr, undefined, false);
+        if (!target && rows.length) {
+          target = rows[rows.length - 1];
+          target.el.classList.remove('is-flash');
+          void target.el.offsetWidth;
+          target.el.classList.add('is-flash');
+        }
+        if (target && target.input.value !== expr) {
+          target.input.value = expr;
+          evaluateRow(target);
+        }
+        refreshMeta();
+        requestDraw();
+      });
+    });
+
+    // ---------- Canvas drawing ----------
+    const toX = (mx) => w / 2 + (mx - view.cx) * view.ppu;
+    const toY = (my) => h / 2 - (my - view.cy) * view.ppu;
+    const fromX = (px) => view.cx + (px - w / 2) / view.ppu;
+    const fromY = (py) => view.cy - (py - h / 2) / view.ppu;
+
+    const niceStep = (target) => {
+      const power = Math.pow(10, Math.floor(Math.log10(target)));
+      const fraction = target / power;
+      const mult = fraction < 1.5 ? 1 : fraction < 3.5 ? 2 : fraction < 7.5 ? 5 : 10;
+      return mult * power;
+    };
+    const formatTick = (value, step) => {
+      const decimals = Math.max(0, Math.min(6, -Math.floor(Math.log10(step))));
+      let text = value.toFixed(decimals);
+      if (decimals > 0) text = text.replace(/\.?0+$/, '');
+      return text === '-0' ? '0' : text;
+    };
+    const formatCoord = (v) => {
+      if (!isFinite(v)) return '—';
+      if (Math.abs(v) >= 1000) return v.toExponential(1);
+      const rounded = Math.abs(v) < 0.005 ? 0 : v;
+      return rounded.toFixed(2);
+    };
+
+    const draw = () => {
+      raf = 0;
+      if (!w || !h) return;
+      ctx.clearRect(0, 0, w, h);
+      const xmin = fromX(0), xmax = fromX(w), ymin = fromY(h), ymax = fromY(0);
+      const major = niceStep(72 / view.ppu);
+      const minor = major / 5;
+
+      // Minor grid
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(13,13,13,.045)';
+      ctx.beginPath();
+      let k0 = Math.ceil(xmin / minor), k1 = Math.floor(xmax / minor);
+      for (let k = k0; k <= k1; k++) {
+        const px = Math.round(toX(k * minor)) + 0.5;
+        if (px >= 0 && px <= w) { ctx.moveTo(px, 0); ctx.lineTo(px, h); }
+      }
+      k0 = Math.ceil(ymin / minor);
+      k1 = Math.floor(ymax / minor);
+      for (let k = k0; k <= k1; k++) {
+        const py = Math.round(toY(k * minor)) + 0.5;
+        if (py >= 0 && py <= h) { ctx.moveTo(0, py); ctx.lineTo(w, py); }
+      }
+      ctx.stroke();
+
+      // Major grid
+      ctx.strokeStyle = 'rgba(13,13,13,.105)';
+      ctx.beginPath();
+      k0 = Math.ceil(xmin / major);
+      k1 = Math.floor(xmax / major);
+      for (let k = k0; k <= k1; k++) {
+        if (k === 0) continue;
+        const px = Math.round(toX(k * major)) + 0.5;
+        ctx.moveTo(px, 0);
+        ctx.lineTo(px, h);
+      }
+      k0 = Math.ceil(ymin / major);
+      k1 = Math.floor(ymax / major);
+      for (let k = k0; k <= k1; k++) {
+        if (k === 0) continue;
+        const py = Math.round(toY(k * major)) + 0.5;
+        ctx.moveTo(0, py);
+        ctx.lineTo(w, py);
+      }
+      ctx.stroke();
+
+      // Axes
+      const ax = toX(0), ay = toY(0);
+      ctx.strokeStyle = 'rgba(13,13,13,.52)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      if (ax >= 0 && ax <= w) { const px = Math.round(ax) + 0.5; ctx.moveTo(px, 0); ctx.lineTo(px, h); }
+      if (ay >= 0 && ay <= h) { const py = Math.round(ay) + 0.5; ctx.moveTo(0, py); ctx.lineTo(w, py); }
+      ctx.stroke();
+
+      // Curves
+      let plotted = 0;
+      snap = null;
+      let bestDist = 26;
+      rows.forEach((row) => {
+        const parsed = row.parsed;
+        if (parsed.kind !== 'fn' && parsed.kind !== 'vertical') return;
+        plotted++;
+        const style = STYLES[row.style] || STYLES[0];
+        ctx.save();
+        ctx.strokeStyle = style.color;
+        ctx.lineWidth = style.width;
+        ctx.lineCap = style.cap;
+        ctx.lineJoin = 'round';
+        ctx.setLineDash(style.dash);
+        if (parsed.kind === 'vertical') {
+          const px = toX(parsed.x);
+          if (px > -20 && px < w + 20) {
+            ctx.beginPath();
+            ctx.moveTo(px, 0);
+            ctx.lineTo(px, h);
+            ctx.stroke();
+            if (hover && Math.abs(hover.px - px) < 9 && bestDist > 9) {
+              bestDist = 9;
+              snap = { row, mx: parsed.x, my: fromY(hover.py) };
+            }
+          }
+        } else {
+          ctx.beginPath();
+          let pen = false, prevY = 0, prevValid = false;
+          for (let px = 0; px <= w + 1; px += 1) {
+            const mx = fromX(px);
+            let y;
+            try { y = parsed.fn(mx); } catch (err) { y = NaN; }
+            if (!isFinite(y) || Math.abs(y) > 1e7) { pen = false; prevValid = false; continue; }
+            if (prevValid && ((y > 0) !== (prevY > 0)) && Math.abs(y - prevY) * view.ppu > h * 1.6) pen = false;
+            const py = clamp(toY(y), -4 * h, 5 * h);
+            if (!pen) { ctx.moveTo(px, py); pen = true; } else { ctx.lineTo(px, py); }
+            prevY = y;
+            prevValid = true;
+          }
+          ctx.stroke();
+          if (hover && parsed.hasX) {
+            const mx = fromX(hover.px);
+            let y;
+            try { y = parsed.fn(mx); } catch (err) { y = NaN; }
+            if (isFinite(y)) {
+              const sy = toY(y);
+              const dist = Math.abs(sy - hover.py);
+              if (sy > -h && sy < 2 * h && dist < bestDist) {
+                bestDist = dist;
+                snap = { row, mx, my: y };
+              }
+            }
+          }
+        }
+        ctx.restore();
+      });
+
+      // Pointer marker on the nearest curve
+      if (snap) {
+        const style = STYLES[snap.row.style] || STYLES[0];
+        const sx = toX(snap.mx), sy = toY(snap.my);
+        ctx.save();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#fff';
+        ctx.strokeStyle = '#0d0d0d';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = style.color;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 2.6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Tick labels
+      ctx.save();
+      ctx.font = '700 11.5px Manrope, system-ui, -apple-system, "Segoe UI", sans-serif';
+      ctx.textBaseline = 'middle';
+      ctx.lineJoin = 'round';
+      const labelY = clamp(ay + 15, 15, h - 10);
+      ctx.textAlign = 'center';
+      k0 = Math.ceil(xmin / major);
+      k1 = Math.floor(xmax / major);
+      for (let k = k0; k <= k1; k++) {
+        if (k === 0) continue;
+        const val = k * major;
+        const px = toX(val);
+        if (px < 18 || px > w - 18) continue;
+        const label = formatTick(val, major);
+        ctx.strokeStyle = 'rgba(255,255,255,.88)';
+        ctx.lineWidth = 3.5;
+        ctx.strokeText(label, px, labelY);
+        ctx.fillStyle = 'rgba(13,13,13,.62)';
+        ctx.fillText(label, px, labelY);
+      }
+      const labelX = clamp(ax - 9, 24, w - 12);
+      ctx.textAlign = 'right';
+      k0 = Math.ceil(ymin / major);
+      k1 = Math.floor(ymax / major);
+      for (let k = k0; k <= k1; k++) {
+        if (k === 0) continue;
+        const val = k * major;
+        const py = toY(val);
+        if (py < 14 || py > h - 14 || Math.abs(py - labelY) < 11) continue;
+        const label = formatTick(val, major);
+        ctx.strokeStyle = 'rgba(255,255,255,.88)';
+        ctx.lineWidth = 3.5;
+        ctx.strokeText(label, labelX, py);
+        ctx.fillStyle = 'rgba(13,13,13,.62)';
+        ctx.fillText(label, labelX, py);
+      }
+      if (ax > 0 && ax < w && ay > 0 && ay < h) {
+        ctx.textAlign = 'right';
+        ctx.strokeStyle = 'rgba(255,255,255,.88)';
+        ctx.lineWidth = 3.5;
+        ctx.strokeText('0', ax - 7, ay + 13);
+        ctx.fillStyle = 'rgba(13,13,13,.62)';
+        ctx.fillText('0', ax - 7, ay + 13);
+      }
+      ctx.restore();
+
+      // Empty state
+      if (!plotted) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(13,13,13,.5)';
+        ctx.font = '600 15px Manrope, system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const hasError = rows.some((r) => r.parsed.kind === 'error');
+        ctx.fillText(hasError ? 'Fix the equation on the left to see its graph.' : 'Add an equation to start plotting.', w / 2, h / 2);
+        ctx.restore();
+      }
+
+      // Live readout
+      if (readout) {
+        if (!hover) {
+          readout.classList.remove('on');
+        } else {
+          const mx = snap ? snap.mx : fromX(hover.px);
+          const my = snap ? snap.my : fromY(hover.py);
+          let text = 'x = ' + formatCoord(mx) + '  ·  y = ' + formatCoord(my);
+          if (snap) {
+            const raw = (snap.row.raw || '').trim();
+            const label = raw.length > 22 ? raw.slice(0, 21) + '…' : raw;
+            text = 'On ' + label + '  ·  (' + formatCoord(snap.mx) + ', ' + formatCoord(snap.my) + ')';
+          }
+          if (readout.textContent !== text) readout.textContent = text;
+          readout.classList.add('on');
+        }
+      }
+    };
+
+    const resize = () => {
+      const rect = stage.getBoundingClientRect();
+      w = Math.max(1, Math.round(rect.width));
+      h = Math.max(1, Math.round(rect.height));
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!view.ready) {
+        view.ppu = clamp(w / 12.5, 30, 66);
+        view.cx = 0;
+        view.cy = 0;
+        view.ready = true;
+      }
+      requestDraw();
+    };
+
+    // ---------- Pan, zoom and hover ----------
+    const zoomAt = (clientX, clientY, factor) => {
+      const rect = canvas.getBoundingClientRect();
+      const px = clamp(clientX - rect.left, 0, rect.width);
+      const py = clamp(clientY - rect.top, 0, rect.height);
+      const mx = fromX(px), my = fromY(py);
+      view.ppu = clamp(view.ppu * factor, 2.5, 1600);
+      view.cx = mx - (px - w / 2) / view.ppu;
+      view.cy = my + (py - h / 2) / view.ppu;
+      requestDraw();
+    };
+    const zoomCenter = (factor) => {
+      const rect = canvas.getBoundingClientRect();
+      zoomAt(rect.left + rect.width / 2, rect.top + rect.height / 2, factor);
+    };
+    const resetView = () => {
+      view.cx = 0;
+      view.cy = 0;
+      view.ppu = clamp(w / 12.5, 30, 66);
+      requestDraw();
+    };
+    const canvasPos = (event) => {
+      const rect = canvas.getBoundingClientRect();
+      return { px: event.clientX - rect.left, py: event.clientY - rect.top, inside: event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom };
+    };
+    const setHoverFromEvent = (event) => {
+      if (event.pointerType === 'touch') { hover = null; return; }
+      const pos = canvasPos(event);
+      hover = pos.inside ? { px: pos.px, py: pos.py } : null;
+    };
+
+    canvas.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      if (canvas.setPointerCapture) { try { canvas.setPointerCapture(event.pointerId); } catch (err) {} }
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      try { canvas.focus({ preventScroll: true }); } catch (err) { canvas.focus(); }
+      hover = null;
+      if (readout) readout.classList.remove('on');
+      if (pointers.size === 1) {
+        drag = { x: event.clientX, y: event.clientY, cx: view.cx, cy: view.cy };
+        pinch = null;
+        stage.classList.add('is-dragging');
+      } else if (pointers.size === 2) {
+        drag = null;
+        const pts = Array.from(pointers.values());
+        const rect = canvas.getBoundingClientRect();
+        const midX = (pts[0].x + pts[1].x) / 2 - rect.left;
+        const midY = (pts[0].y + pts[1].y) / 2 - rect.top;
+        pinch = {
+          dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1,
+          ppu: view.ppu,
+          mx: fromX(midX),
+          my: fromY(midY)
+        };
+      }
+    });
+
+    canvas.addEventListener('pointermove', (event) => {
+      if (pointers.has(event.pointerId)) pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (pinch && pointers.size >= 2) {
+        const pts = Array.from(pointers.values());
+        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1;
+        const rect = canvas.getBoundingClientRect();
+        const midX = clamp((pts[0].x + pts[1].x) / 2 - rect.left, 0, w);
+        const midY = clamp((pts[0].y + pts[1].y) / 2 - rect.top, 0, h);
+        view.ppu = clamp(pinch.ppu * (dist / pinch.dist), 2.5, 1600);
+        view.cx = pinch.mx - (midX - w / 2) / view.ppu;
+        view.cy = pinch.my + (midY - h / 2) / view.ppu;
+        requestDraw();
+        return;
+      }
+      if (drag) {
+        view.cx = drag.cx - (event.clientX - drag.x) / view.ppu;
+        view.cy = drag.cy + (event.clientY - drag.y) / view.ppu;
+        requestDraw();
+        return;
+      }
+      setHoverFromEvent(event);
+      requestDraw();
+    });
+
+    const endPointer = (event) => {
+      pointers.delete(event.pointerId);
+      if (pointers.size < 2) pinch = null;
+      if (pointers.size === 0) {
+        drag = null;
+        stage.classList.remove('is-dragging');
+      } else if (pointers.size === 1) {
+        const p = Array.from(pointers.values())[0];
+        drag = { x: p.x, y: p.y, cx: view.cx, cy: view.cy };
+      }
+      if (pointers.size === 0) setHoverFromEvent(event);
+      requestDraw();
+    };
+    canvas.addEventListener('pointerup', endPointer);
+    canvas.addEventListener('pointercancel', endPointer);
+    canvas.addEventListener('pointerleave', (event) => {
+      if (drag || pinch || pointers.size) return;
+      if (event.pointerType === 'touch') return;
+      hover = null;
+      requestDraw();
+    });
+    canvas.addEventListener('wheel', (event) => {
+      event.preventDefault();
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? h : 1;
+      const factor = Math.exp(-event.deltaY * unit * 0.0016);
+      zoomAt(event.clientX, event.clientY, clamp(factor, 0.5, 2));
+    }, { passive: false });
+
+    canvas.addEventListener('keydown', (event) => {
+      const pan = 56 / view.ppu;
+      if (event.key === 'ArrowLeft') { view.cx -= pan; requestDraw(); event.preventDefault(); }
+      else if (event.key === 'ArrowRight') { view.cx += pan; requestDraw(); event.preventDefault(); }
+      else if (event.key === 'ArrowUp') { view.cy += pan; requestDraw(); event.preventDefault(); }
+      else if (event.key === 'ArrowDown') { view.cy -= pan; requestDraw(); event.preventDefault(); }
+      else if (event.key === '+' || event.key === '=') { zoomCenter(1.3); event.preventDefault(); }
+      else if (event.key === '-' || event.key === '_') { zoomCenter(1 / 1.3); event.preventDefault(); }
+      else if (event.key === '0' || event.key === 'Home') { resetView(); event.preventDefault(); }
+    });
+
+    const zoomInBtn = $('#calc-zoom-in'), zoomOutBtn = $('#calc-zoom-out'), zoomResetBtn = $('#calc-reset');
+    if (zoomInBtn) zoomInBtn.addEventListener('click', () => zoomCenter(1.32));
+    if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => zoomCenter(1 / 1.32));
+    if (zoomResetBtn) zoomResetBtn.addEventListener('click', resetView);
+
+    // ---------- Boot ----------
+    addRow('y = x^2 - 5x + 6', 0, false);
+    addRow('y = 2x + 1', 1, false);
+    addRow('y = sin(x)', 3, false);
+    refreshMeta();
+
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver(() => resize());
+      ro.observe(stage);
+    } else {
+      window.addEventListener('resize', resize, { passive: true });
+    }
+    resize();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestDraw());
+  };
+  initGraphLab();
+
+    // FAQ accordion (one answer open at a time; keyboard friendly)
   const faqButtons = $$('.faq-q');
   faqButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
